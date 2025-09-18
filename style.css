@@ -1,0 +1,217 @@
+/*
+ * MediGuide Vibrant Theme
+ * Author: Gemini
+ * Date: 2025-09-17
+ */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Root Variables for Easy Theme Customization --- */
+:root {
+    --primary-color: #3d5afe; /* A strong, vibrant blue */
+    --primary-gradient: linear-gradient(45deg, #3d5afe, #2979ff);
+    --secondary-color: #6c757d;
+    --success-color: #00c853; /* A bright, successful green */
+    --warning-color: #ffab00;
+    --background-color: #f4f7fc; /* A very light, cool grey */
+    --text-color: #263238;
+    --heading-color: #1a237e;
+    --card-background: #ffffff;
+    --card-shadow: 0 10px 30px rgba(61, 90, 254, 0.15);
+    --border-radius-lg: 16px;
+    --border-radius-sm: 8px;
+}
+
+/* --- General Body & Typography --- */
+body {
+    background-color: var(--background-color);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--heading-color);
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+/* --- Main Container & Card Styling --- */
+.container {
+    max-width: 700px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.card {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-background);
+    animation: fadeIn 0.6s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(61, 90, 254, 0.2);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* --- Buttons & Interactive Elements --- */
+.btn {
+    font-weight: 500;
+    border-radius: var(--border-radius-sm);
+    padding: 10px 24px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-image: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(61, 90, 254, 0.3);
+}
+
+.btn-primary:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(61, 90, 254, 0.4);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 200, 83, 0.25);
+}
+
+.btn-success:hover {
+    background-color: #00e676;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 200, 83, 0.35);
+}
+
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #424242;
+}
+
+.btn-secondary:hover {
+    background-color: #bdbdbd;
+    color: #212121;
+}
+
+/* --- Language Switcher --- */
+.language-switcher .btn {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+.language-switcher .active-lang {
+    background-color: var(--success-color) !important;
+    border-color: var(--success-color) !important;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 200, 83, 0.3);
+}
+
+/* --- Forms & Inputs --- */
+.form-label {
+    font-weight: 500;
+    color: var(--heading-color);
+}
+
+.form-control, .form-select {
+    border-radius: var(--border-radius-sm);
+    border: 1px solid #cfd8dc;
+    padding: 10px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(61, 90, 254, 0.2);
+    outline: none;
+}
+
+.form-check-input:checked {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.25);
+}
+
+/* --- Prescription Page Specifics --- */
+#prescription-output {
+    background-color: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    padding: 1.5rem;
+    border-radius: var(--border-radius-lg);
+}
+
+#patient-details {
+    border-bottom: 2px dashed var(--primary-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+#medicine-list h6 {
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 8px; /* space between icon and text */
+}
+
+#general-advice h6 {
+    color: var(--success-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#medicine-list ul {
+    border-left: 3px solid #e0e0e0;
+    padding-left: 20px;
+    list-style-type: none;
+}
+#medicine-list li {
+    margin-bottom: 4px;
+}
+
+
+/* --- Alerts --- */
+.alert-warning {
+    background-color: #fff8e1;
+    color: #f57f17;
+    border: 1px solid var(--warning-color);
+    border-radius: var(--border-radius-sm);
+}
+
+/* --- Footer & Disclaimer --- */
+.disclaimer {
+    color: #757575;
+}
+
+.disclaimer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.disclaimer a:hover {
+    text-decoration: underline;
+}

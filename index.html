@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGuide - Your Personal Health Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /*
+         * MediGuide Vibrant Theme
+         * Author: Gemini
+         * Date: 2025-09-17
+         */
+
+        /* --- Google Font Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        /* --- Root Variables for Easy Theme Customization --- */
+        :root {
+            --primary-color: #3d5afe; /* A strong, vibrant blue */
+            --primary-gradient: linear-gradient(45deg, #3d5afe, #2979ff);
+            --secondary-color: #6c757d;
+            --success-color: #00c853; /* A bright, successful green */
+            --warning-color: #ffab00;
+            --background-color: #f4f7fc; /* A very light, cool grey */
+            --text-color: #263238;
+            --heading-color: #1a237e;
+            --card-background: #ffffff;
+            --card-shadow: 0 10px 30px rgba(61, 90, 254, 0.15);
+            --border-radius-lg: 16px;
+            --border-radius-sm: 8px;
+        }
+
+        /* --- General Body & Typography --- */
+        body {
+            background-color: var(--background-color);
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        /* --- Main Container & Card Styling --- */
+        .container {
+            max-width: 700px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            background-color: var(--card-background);
+            animation: fadeIn 0.6s ease-in-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(61, 90, 254, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* --- Buttons & Interactive Elements --- */
+        .btn {
+            font-weight: 500;
+            border-radius: var(--border-radius-sm);
+            padding: 10px 24px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-image: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(61, 90, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(61, 90, 254, 0.4);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.25);
+        }
+
+        .btn-success:hover {
+            background-color: #00e676;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 200, 83, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #424242;
+        }
+
+        .btn-secondary:hover {
+            background-color: #bdbdbd;
+            color: #212121;
+        }
+
+        /* --- Language Switcher --- */
+        .language-switcher .btn {
+            padding: 5px 12px;
+            font-size: 0.85rem;
+        }
+
+        .language-switcher .active-lang {
+            background-color: var(--success-color) !important;
+            border-color: var(--success-color) !important;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 200, 83, 0.3);
+        }
+
+        /* --- Forms & Inputs --- */
+        .form-label {
+            font-weight: 500;
+            color: var(--heading-color);
+        }
+
+        .form-control, .form-select {
+            border-radius: var(--border-radius-sm);
+            border: 1px solid #cfd8dc;
+            padding: 10px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(61, 90, 254, 0.2);
+            outline: none;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.25);
+        }
+
+        /* --- Prescription Page Specifics --- */
+        #prescription-output {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+        }
+
+        #patient-details {
+            border-bottom: 2px dashed var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        #medicine-list h6 {
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px; /* space between icon and text */
+        }
+
+        #general-advice h6 {
+            color: var(--success-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #medicine-list ul {
+            border-left: 3px solid #e0e0e0;
+            padding-left: 20px;
+            list-style-type: none;
+        }
+        #medicine-list li {
+            margin-bottom: 4px;
+        }
+
+
+        /* --- Alerts --- */
+        .alert-warning {
+            background-color: #fff8e1;
+            color: #f57f17;
+            border: 1px solid var(--warning-color);
+            border-radius: var(--border-radius-sm);
+        }
+
+        /* --- Footer & Disclaimer --- */
+        .disclaimer {
+            color: #757575;
+        }
+
+        .disclaimer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .disclaimer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="text-center mb-3 language-switcher">
+            <button class="btn btn-outline-secondary" data-lang="en">English</button>
+            <button class="btn btn-outline-secondary" data-lang="hi">हिंदी</button>
+            <button class="btn btn-outline-secondary" data-lang="mr">मराठी</button>
+            <button class="btn btn-outline-secondary" data-lang="ta">தமிழ்</button>
+        </div>
+
+        <div id="landing-page" class="page active">
+            <div class="card p-4 text-center">
+                <h1 class="card-title text-primary"><i class="bi bi-capsule-pill"></i> <span data-lang-key="landing-title">MediGuide</span></h1>
+                <p class="card-text text-muted" data-lang-key="landing-desc">Your personal assistant for understanding common symptoms and learning about over-the-counter medicines.</p>
+                <button id="start-btn" class="btn btn-primary btn-lg mt-3" data-lang-key="start-btn">Start Diagnosis</button>
+            </div>
+        </div>
+        
+        <div id="personal-info-page" class="page">
+            <div class="card p-4">
+                 <h2 class="card-title" data-lang-key="personal-info-title">Personal Information</h2>
+                 <form id="personal-info-form" class="mt-3">
+                     <div class="mb-3">
+                         <label for="user-name" class="form-label" data-lang-key="name-label">Name</label>
+                         <input type="text" class="form-control" id="user-name" required>
+                     </div>
+                     <div class="row">
+                         <div class="col-md-6 mb-3">
+                             <label for="user-age" class="form-label" data-lang-key="age-label">Age</label>
+                             <input type="number" class="form-control" id="user-age" min="1" max="120" required>
+                         </div>
+                         <div class="col-md-6 mb-3">
+                             <label for="user-gender" class="form-label" data-lang-key="gender-label">Gender</label>
+                             <select class="form-select" id="user-gender" required>
+                                 <option value="" data-lang-key="gender-select">Select...</option>
+                                 <option value="male" data-lang-key="gender-male">Male</option>
+                                 <option value="female" data-lang-key="gender-female">Female</option>
+                                 <option value="other" data-lang-key="gender-other">Other</option>
+                             </select>
+                         </div>
+                     </div>
+                     <div class="d-flex justify-content-between mt-3">
+                         <button type="button" id="back-to-landing-btn" class="btn btn-secondary" data-lang-key="back-btn">Back</button>
+                         <button type="submit" class="btn btn-primary" data-lang-key="next-btn">Next</button>
+                     </div>
+                 </form>
+            </div>
+        </div>
+
+        <div id="symptom-page" class="page">
+            <div class="card p-4">
+                <h2 class="card-title" data-lang-key="symptom-title">Select Symptoms</h2>
+                <form id="symptom-form" class="mt-3">
+                    <p class="mb-2 text-muted" data-lang-key="symptom-predefined-label">Select from predefined symptoms:</p>
+                    <div class="row">
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="fever" id="fever-check"><label class="form-check-label" for="fever-check" data-lang-key="fever-label">Fever</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="cough" id="cough-check"><label class="form-check-label" for="cough-check" data-lang-key="cough-label">Cough</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="headache" id="headache-check"><label class="form-check-label" for="headache-check" data-lang-key="headache-label">Headache</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="cold" id="cold-check"><label class="form-check-label" for="cold-check" data-lang-key="cold-label">Cold</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="body-pain" id="body-pain-check"><label class="form-check-label" for="body-pain-check" data-lang-key="body-pain-label">Body Pain</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="sore-throat" id="sore-throat-check"><label class="form-check-label" for="sore-throat-check" data-lang-key="sore-throat-label">Sore Throat</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="acidity" id="acidity-check"><label class="form-check-label" for="acidity-check" data-lang-key="acidity-label">Acidity</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="diarrhea" id="diarrhea-check"><label class="form-check-label" for="diarrhea-check" data-lang-key="diarrhea-label">Diarrhea</label></div></div>
+                        <div class="col-6 col-md-4 mb-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="symptoms" value="nausea" id="nausea-check"><label class="form-check-label" for="nausea-check" data-lang-key="nausea-label">Nausea</label></div></div>
+                    </div>
+                    <hr class="my-3">
+                    <p class="mb-2 text-muted" data-lang-key="symptom-manual-label">Or enter other symptoms manually:</p>
+                    <input type="text" class="form-control" id="manual-symptoms" data-lang-key="manual-symptoms-placeholder" placeholder="E.g., fatigue, dizziness">
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" id="back-to-personal-btn" class="btn btn-secondary" data-lang-key="back-btn">Back</button>
+                        <button type="submit" class="btn btn-primary" data-lang-key="get-prescription-btn">Generate Prescription</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="prescription-page" class="page">
+            <div class="card p-4">
+                <h2 class="card-title" data-lang-key="prescription-title">Generated Prescription</h2>
+                <div id="prescription-output" class="mt-3">
+                    </div>
+                 <div class="alert alert-warning mt-3" role="alert" id="consult-professional-alert" style="display: none;">
+                    <i class="bi bi-exclamation-triangle-fill"></i> <span data-lang-key="consult-professional-msg"></span>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button id="back-to-symptoms-btn" class="btn btn-secondary" data-lang-key="back-btn">Back</button>
+                    <button id="next-to-pharmacy-btn" class="btn btn-primary" data-lang-key="next-btn">Find Pharmacies</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="pharmacy-page" class="page">
+            <div class="card p-4">
+                <h2 class="card-title" data-lang-key="pharmacy-title">Nearby Pharmacies</h2>
+                <p class="text-muted" data-lang-key="pharmacy-desc">Contact a nearby pharmacy for assistance:</p>
+                <div class="mt-3">
+                    <div class="card p-3 mb-2 bg-light">
+                        <h5 data-lang-key="pharmacy1-name">Rural Health Pharmacy</h5>
+                        <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger"></i> <span data-lang-key="pharmacy1-address">123 Main St, Village A</span></p>
+                        <p class="mb-1"><i class="bi bi-telephone-fill text-success"></i> +91 98765 43210</p>
+                        <a href="tel:+919876543210" class="btn btn-success btn-sm mt-2" data-lang-key="call-btn">Call Now</a>
+                    </div>
+                    <div class="card p-3 mb-2 bg-light">
+                        <h5 data-lang-key="pharmacy2-name">Sunrise Medical Store</h5>
+                        <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger"></i> <span data-lang-key="pharmacy2-address">456 Village Rd, Village B</span></p>
+                        <p class="mb-1"><i class="bi bi-telephone-fill text-success"></i> +91 99887 76655</p>
+                        <a href="tel:+919988776655" class="btn btn-success btn-sm mt-2" data-lang-key="call-btn">Call Now</a>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button id="back-to-prescription-btn" class="btn btn-secondary" data-lang-key="back-btn">Back</button>
+                     <button id="restart-btn" class="btn btn-primary" data-lang-key="restart-btn">Start Over</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="about-page" class="page">
+            <div class="card p-4">
+                 <h2 class="card-title" data-lang-key="about-title">About MediGuide</h2>
+                 <p class="text-muted" data-lang-key="about-desc">MediGuide is an educational tool designed to provide basic information about over-the-counter remedies for common ailments, especially for use in rural areas where immediate medical access may be limited.</p>
+                 <hr>
+                 <h4 data-lang-key="authors-title">Authors</h4>
+                 <ul class="list-group list-group-flush">
+                     <li class="list-group-item">Atharva Deokar</li>
+                     <li class="list-group-item">Mayur Kangane</li>
+                 </ul>
+                 <p class="mt-3 text-muted" data-lang-key="project-goal">Our goal is to empower individuals with accessible health information, bridging the gap in preliminary healthcare knowledge.</p>
+                 <button id="back-from-about-btn" class="btn btn-secondary mt-4" data-lang-key="back-btn">Back</button>
+            </div>
+        </div>
+        
+        <div class="text-center disclaimer">
+            <small>
+                <span data-lang-key="disclaimer-text">This is a demo application for educational purposes. Always consult a licensed healthcare professional before taking any medication.</span>
+                <br>
+                <a href="#" id="about-us-link" data-lang-key="about-us-link">About Us</a>
+            </small>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // --- Translation Data (Multilingual Support) ---
+        const translations = {
+            'en': {
+                'landing-title': 'MediGuide',
+                'landing-desc': 'Your personal assistant for understanding common symptoms and learning about over-the-counter medicines.',
+                'start-btn': 'Start Diagnosis',
+                'personal-info-title': 'Personal Information',
+                'name-label': 'Name',
+                'age-label': 'Age',
+                'gender-label': 'Gender',
+                'gender-select': 'Select...',
+                'gender-male': 'Male',
+                'gender-female': 'Female',
+                'gender-other': 'Other',
+                'symptom-title': 'Select Symptoms',
+                'symptom-predefined-label': 'Select from predefined symptoms:',
+                'fever-label': 'Fever', 'cough-label': 'Cough', 'headache-label': 'Headache', 'cold-label': 'Cold', 'body-pain-label': 'Body Pain', 'sore-throat-label': 'Sore Throat', 'acidity-label': 'Acidity', 'diarrhea-label': 'Diarrhea', 'nausea-label': 'Nausea',
+                'symptom-manual-label': 'Or enter other symptoms manually:',
+                'manual-symptoms-placeholder': 'E.g., fatigue, dizziness',
+                'get-prescription-btn': 'Generate Prescription',
+                'prescription-title': 'Generated Prescription',
+                'consult-professional-msg': 'For symptoms not on our list, please consult a licensed healthcare professional.',
+                'pharmacy-title': 'Nearby Pharmacies',
+                'pharmacy-desc': 'Contact a nearby pharmacy for assistance:',
+                'pharmacy1-name': 'Rural Health Pharmacy', 'pharmacy1-address': '123 Main St, Village A',
+                'pharmacy2-name': 'Sunrise Medical Store', 'pharmacy2-address': '456 Village Rd, Village B',
+                'call-btn': 'Call Now',
+                'back-btn': 'Back',
+                'next-btn': 'Next',
+                'restart-btn': 'Start Over',
+                'about-us-link': 'About Us',
+                'about-title': 'About MediGuide',
+                'about-desc': 'MediGuide is an educational tool designed to provide basic information about over-the-counter remedies for common ailments, especially for use in rural areas where immediate medical access may be limited.',
+                'authors-title': 'Authors',
+                'project-goal': 'Our goal is to empower individuals with accessible health information, bridging the gap in preliminary healthcare knowledge.',
+                'prescription-for': 'Prescription For',
+                'general-advice-title': 'General Advice',
+                'advice-text': 'Rest well, stay hydrated by drinking plenty of fluids, and eat light, nutritious meals. If symptoms persist or worsen after 2-3 days, consult a doctor.',
+                'unmapped-symptom-advice': 'No specific OTC medicine suggestion available. Please consult a doctor for this symptom.'
+            },
+            'hi': {
+                'landing-title': 'मेडिगाइड',
+                'landing-desc': 'सामान्य लक्षणों को समझने और ओवर-द-काउंटर दवाओं के बारे में जानने के लिए आपका व्यक्तिगत सहायक।',
+                'start-btn': 'निदान शुरू करें',
+                'personal-info-title': 'व्यक्तिगत जानकारी',
+                'name-label': 'नाम',
+                'age-label': 'आयु',
+                'gender-label': 'लिंग',
+                'gender-select': 'चुनें...',
+                'gender-male': 'पुरुष',
+                'gender-female': 'महिला',
+                'gender-other': 'अन्य',
+                'symptom-title': 'लक्षण चुनें',
+                'symptom-predefined-label': 'पूर्वनिर्धारित लक्षणों में से चुनें:',
+                'fever-label': 'बुखार', 'cough-label': 'खांसी', 'headache-label': 'सिरदर्द', 'cold-label': 'सर्दी', 'body-pain-label': 'बदन दर्द', 'sore-throat-label': 'गले में खराश', 'acidity-label': 'एसिडिटी', 'diarrhea-label': 'दस्त', 'nausea-label': 'मतली',
+                'symptom-manual-label': 'या अन्य लक्षण मैन्युअल रूप से दर्ज करें:',
+                'manual-symptoms-placeholder': 'जैसे, थकान, चक्कर आना',
+                'get-prescription-btn': 'प्रिस्क्रिप्शन जेनरेट करें',
+                'prescription-title': 'जेनरेटेड प्रिस्क्रिप्शन',
+                'consult-professional-msg': 'हमारी सूची में नहीं दिए गए लक्षणों के लिए, कृपया एक लाइसेंस प्राप्त स्वास्थ्य पेशेवर से परामर्श करें।',
+                'pharmacy-title': 'आस-पास की फ़ार्मेसी',
+                'pharmacy-desc': 'सहायता के लिए पास की फार्मेसी से संपर्क करें:',
+                'pharmacy1-name': 'ग्रामीण स्वास्थ्य फार्मेसी', 'pharmacy1-address': '123 मुख्य सड़क, गाँव ए',
+                'pharmacy2-name': 'सनराइज मेडिकल स्टोर', 'pharmacy2-address': '456 गाँव रोड, गाँव बी',
+                'call-btn': 'अभी कॉल करें',
+                'back-btn': 'वापस',
+                'next-btn': 'अगला',
+                'restart-btn': 'फिर से शुरू करें',
+                'about-us-link': 'हमारे बारे में',
+                'about-title': 'मेडिगाइड के बारे में',
+                'about-desc': 'मेडिगाइड एक शैक्षिक उपकरण है जिसे सामान्य बीमारियों के लिए ओवर-द-काउंटर उपचारों के बारे में बुनियादी जानकारी प्रदान करने के लिए डिज़ाइन किया गया है, विशेष रूप से ग्रामीण क्षेत्रों में उपयोग के लिए जहां तत्काल चिकित्सा पहुंच सीमित हो सकती है।',
+                'authors-title': 'लेखक',
+                'project-goal': 'हमारा लक्ष्य व्यक्तियों को सुलभ स्वास्थ्य जानकारी के साथ सशक्त बनाना है, जिससे प्रारंभिक स्वास्थ्य सेवा ज्ञान में अंतर को पाटा जा सके।',
+                'prescription-for': 'के लिए प्रिस्क्रिप्शन',
+                'general-advice-title': 'सामान्य सलाह',
+                'advice-text': 'अच्छी तरह से आराम करें, खूब सारे तरल पदार्थ पीकर हाइड्रेटेड रहें, और हल्का, पौष्टिक भोजन करें। यदि लक्षण 2-3 दिनों के बाद भी बने रहते हैं या बिगड़ जाते हैं, तो डॉक्टर से सलाह लें।',
+                'unmapped-symptom-advice': 'कोई विशिष्ट ओटीसी दवा का सुझाव उपलब्ध नहीं है। कृपया इस लक्षण के लिए डॉक्टर से सलाह लें।'
+            },
+            'mr': {
+                'landing-title': 'मेडिगाइड',
+                'landing-desc': 'सामान्य लक्षण समजून घेण्यासाठी आणि ओव्हर-द-काउंटर औषधांबद्दल जाणून घेण्यासाठी तुमचा वैयक्तिक सहाय्यक.',
+                'start-btn': 'निदान सुरू करा',
+                'personal-info-title': 'वैयक्तिक माहिती',
+                'name-label': 'नाव',
+                'age-label': 'वय',
+                'gender-label': 'लिंग',
+                'gender-select': 'निवडा...',
+                'gender-male': 'पुरुष',
+                'gender-female': 'स्त्री',
+                'gender-other': 'इतर',
+                'symptom-title': 'लक्षणे निवडा',
+                'symptom-predefined-label': 'पूर्वनिर्धारित लक्षणांमधून निवडा:',
+                'fever-label': 'ताप', 'cough-label': 'खोकला', 'headache-label': 'डोकेदुखी', 'cold-label': 'सर्दी', 'body-pain-label': 'अंगदुखी', 'sore-throat-label': 'घसा खवखवणे', 'acidity-label': 'आम्लपित्त', 'diarrhea-label': 'अतिसार', 'nausea-label': 'मळमळ',
+                'symptom-manual-label': 'किंवा इतर लक्षणे व्यक्तिचलितपणे प्रविष्ट करा:',
+                'manual-symptoms-placeholder': 'उदा. थकवा, चक्कर येणे',
+                'get-prescription-btn': 'प्रिस्क्रिप्शन तयार करा',
+                'prescription-title': 'तयार केलेले प्रिस्क्रिप्शन',
+                'consult-professional-msg': 'आमच्या यादीत नसलेल्या लक्षणांसाठी, कृपया परवानाधारक आरोग्य व्यावसायिकांचा सल्ला घ्या.',
+                'pharmacy-title': 'जवळपासची फार्मसी',
+                'pharmacy-desc': 'मदतीसाठी जवळच्या फार्मसीशी संपर्क साधा:',
+                'pharmacy1-name': 'ग्रामीण आरोग्य फार्मसी', 'pharmacy1-address': '१२३ मुख्य रस्ता, गाव ए',
+                'pharmacy2-name': 'सनराईज मेडिकल स्टोअर', 'pharmacy2-address': '४५६ गाव रोड, गाव बी',
+                'call-btn': 'आता कॉल करा',
+                'back-btn': 'मागे',
+                'next-btn': 'पुढे',
+                'restart-btn': 'पुन्हा सुरू करा',
+                'about-us-link': 'आमच्याबद्दल',
+                'about-title': 'मेडिगाइड बद्दल',
+                'about-desc': 'मेडिगाइड हे एक शैक्षणिक साधन आहे जे सामान्य आजारांवर ओव्हर-द-काउंटर उपायांबद्दल मूलभूत माहिती देण्यासाठी डिझाइन केलेले आहे, विशेषतः ग्रामीण भागातील वापरासाठी जेथे त्वरित वैद्यकीय प्रवेश मर्यादित असू शकतो.',
+                'authors-title': 'लेखक',
+                'project-goal': 'प्रारंभिक आरोग्यसेवा ज्ञानातील अंतर भरून काढत, व्यक्तींना प्रवेशयोग्य आरोग्य माहितीसह सक्षम करणे हे आमचे ध्येय आहे.',
+                'prescription-for': 'साठी प्रिस्क्रिप्शन',
+                'general-advice-title': 'सामान्य सल्ला',
+                'advice-text': 'चांगली विश्रांती घ्या, भरपूर द्रव पिऊन हायड्रेटेड रहा आणि हलके, पौष्टिक जेवण घ्या. २-३ दिवसांनंतरही लक्षणे कायम राहिल्यास किंवा वाढल्यास डॉक्टरांचा सल्ला घ्या.',
+                'unmapped-symptom-advice': 'कोणतीही विशिष्ट ओटीसी औषध सूचना उपलब्ध नाही. कृपया या लक्षणासाठी डॉक्टरांचा सल्ला घ्या.'
+            },
+            'ta': {
+                'landing-title': 'மெடிகைட்',
+                'landing-desc': 'பொதுவான அறிகுறிகளைப் புரிந்துகொள்வதற்கும், கடையில் கிடைக்கும் மருந்துகளைப் பற்றி அறிந்துகொள்வதற்கும் உங்கள் தனிப்பட்ட உதவியாளர்.',
+                'start-btn': 'நோய் கண்டறிதலைத் தொடங்குங்கள்',
+                'personal-info-title': 'தனிப்பட்ட தகவல்',
+                'name-label': 'பெயர்',
+                'age-label': 'வயது',
+                'gender-label': 'பாலினம்',
+                'gender-select': 'தேர்ந்தெடு...',
+                'gender-male': 'ஆண்',
+                'gender-female': 'பெண்',
+                'gender-other': 'மற்றவை',
+                'symptom-title': 'அறிகுறிகளைத் தேர்ந்தெடுக்கவும்',
+                'symptom-predefined-label': 'முன்னரே வரையறுக்கப்பட்ட அறிகுறிகளிலிருந்து தேர்ந்தெடுக்கவும்:',
+                'fever-label': 'காய்ச்சல்', 'cough-label': 'இருமல்', 'headache-label': 'தலைவலி', 'cold-label': 'சளி', 'body-pain-label': 'உடல் வலி', 'sore-throat-label': 'தொண்டை வலி', 'acidity-label': 'அமிலத்தன்மை', 'diarrhea-label': 'வயிற்றுப்போக்கு', 'nausea-label': 'குமட்டல்',
+                'symptom-manual-label': 'அல்லது பிற அறிகுறிகளை கைமுறையாக உள்ளிடவும்:',
+                'manual-symptoms-placeholder': 'எ.கா., சோர்வு, தலைச்சுற்றல்',
+                'get-prescription-btn': 'மருந்துச் சீட்டை உருவாக்கவும்',
+                'prescription-title': 'உருவாக்கப்பட்ட மருந்துச் சீட்டு',
+                'consult-professional-msg': 'எங்கள் பட்டியலில் இல்லாத அறிகுறிகளுக்கு, உரிமம் பெற்ற சுகாதார நிபுணரை அணுகவும்.',
+                'pharmacy-title': 'அருகிலுள்ள மருந்தகங்கள்',
+                'pharmacy-desc': 'உதவிக்கு அருகிலுள்ள மருந்தகத்தைத் தொடர்பு கொள்ளவும்:',
+                'pharmacy1-name': 'கிராமப்புற சுகாதார மருந்தகம்', 'pharmacy1-address': '123 பிரதான தெரு, கிராமம் எ',
+                'pharmacy2-name': 'சன்ரைஸ் மருத்துவ கடை', 'pharmacy2-address': '456 கிராம சாலை, கிராமம் பி',
+                'call-btn': 'இப்போது அழைக்கவும்',
+                'back-btn': 'பின்னால்',
+                'next-btn': 'அடுத்து',
+                'restart-btn': 'மீண்டும் தொடங்கு',
+                'about-us-link': 'எங்களை பற்றி',
+                'about-title': 'மெடிகைட் பற்றி',
+                'about-desc': 'மெடிகைட் என்பது பொதுவான நோய்களுக்கான கடையில் கிடைக்கும் வைத்தியம் பற்றிய அடிப்படைத் தகவல்களை வழங்குவதற்காக வடிவமைக்கப்பட்ட ஒரு கல்விக் கருவியாகும், குறிப்பாக கிராமப்புறங்களில் உடனடி மருத்துவ அணுகல் குறைவாக இருக்கும் பகுதிகளில் பயன்படுத்தப்படுகிறது.',
+                'authors-title': 'ஆசிரியர்கள்',
+                'project-goal': 'அடிப்படை சுகாதார அறிவில் உள்ள இடைவெளியைக் குறைத்து, அணுகக்கூடிய சுகாதாரத் தகவல்களுடன் தனிநபர்களை மேம்படுத்துவதே எங்கள் குறிக்கோள்.',
+                'prescription-for': 'க்கான மருந்துச்சீட்டு',
+                'general-advice-title': 'பொதுவான அறிவுரை',
+                'advice-text': 'நன்றாக ஓய்வெடுங்கள், நிறைய திரவங்களைக் குடிப்பதன் மூலம் நீரேற்றத்துடன் இருங்கள், மற்றும் லேசான, சத்தான உணவை உண்ணுங்கள். 2-3 நாட்களுக்குப் பிறகும் அறிகுறிகள் தொடர்ந்தால் அல்லது மோசமடைந்தால், மருத்துவரை அணுகவும்.',
+                'unmapped-symptom-advice': 'குறிப்பிட்ட ஓடிசி மருந்து பரிந்துரை எதுவும் கிடைக்கவில்லை. இந்த அறிகுறிக்கு மருத்துவரை அணுகவும்.'
+            }
+        };
+
+        // --- Enhanced Medicine Database ---
+        const medicineMap = {
+            'fever': { name: 'Paracetamol 650mg', adult_dose: '1 tablet every 6 hours after meals.', child_dose: 'Use Paracetamol Syrup (15mg/kg). Consult pediatrician.', advice: 'Monitor temperature. Use a wet cloth on the forehead for high fever.' },
+            'cough': { name: 'Dextromethorphan Syrup', adult_dose: '10ml (2 teaspoons) every 8 hours.', child_dose: 'Consult pediatrician for appropriate cough syrup.', advice: 'Gargle with warm salt water. Avoid cold beverages.' },
+            'headache': { name: 'Ibuprofen 400mg or Paracetamol 650mg', adult_dose: '1 tablet when needed. Do not exceed 3 tablets in 24 hours.', child_dose: 'Consult pediatrician.', advice: 'Rest in a quiet, dark room. Apply a cold compress.' },
+            'cold': { name: 'Cetirizine 10mg + Phenylephrine 10mg', adult_dose: '1 tablet once or twice a day.', child_dose: 'Use pediatric nasal drops. Consult doctor.', advice: 'Inhale steam. Drink warm soups.' },
+            'body-pain': { name: 'Diclofenac 50mg or Ibuprofen 400mg', adult_dose: '1 tablet after meals, twice a day.', child_dose: 'Consult pediatrician.', advice: 'Apply a hot water bag to the affected area. Get adequate rest.' },
+            'sore-throat': { name: 'Lozenges (Strepsils/Vicks)', adult_dose: 'Dissolve one lozenge slowly in the mouth every 3 hours.', child_dose: 'Gargle with warm salt water. Not for very young children.', advice: 'Avoid spicy and oily food. Drink warm liquids.' },
+            'acidity': { name: 'Antacid Gel/Liquid (e.g., Digene) or Ranitidine 150mg', adult_dose: '2 teaspoons of liquid or 1 tablet before meals.', child_dose: 'Consult pediatrician.', advice: 'Avoid tea, coffee, and spicy food. Do not lie down immediately after eating.' },
+            'diarrhea': { name: 'Loperamide 2mg & ORS (Oral Rehydration Solution)', adult_dose: '2 tablets initially, then 1 after each loose stool. Mix ORS in 1 liter of clean water and sip frequently.', child_dose: 'Only ORS is recommended. Consult pediatrician immediately.', advice: 'Eat light food like curd rice, banana. Avoid milk.' },
+            'nausea': { name: 'Domperidone 10mg', adult_dose: '1 tablet before meals, up to 3 times a day.', child_dose: 'Consult pediatrician.', advice: 'Eat small, frequent meals. Avoid strong smells and greasy food.' }
+        };
+
+        let currentLang = localStorage.getItem('appLang') || 'en';
+        let lastActivePage = 'landing-page';
+        let userPersonalInfo = {};
+
+        // --- Core Functions ---
+
+        function updateLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                const translation = translations[lang]?.[key];
+                if (translation) {
+                    if (element.tagName === 'INPUT' && element.placeholder) {
+                        element.placeholder = translation;
+                    } else {
+                        element.textContent = translation;
+                    }
+                }
+            });
+            
+            document.querySelectorAll('.language-switcher button').forEach(btn => {
+                btn.classList.toggle('active-lang', btn.getAttribute('data-lang') === lang);
+            });
+            
+            localStorage.setItem('appLang', lang);
+            currentLang = lang;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const newPage = document.getElementById(pageId);
+            if(newPage) {
+                newPage.classList.add('active');
+                lastActivePage = pageId;
+            }
+        }
+
+        function generatePrescription() {
+            const prescriptionOutputEl = document.getElementById('prescription-output');
+            const consultAlert = document.getElementById('consult-professional-alert');
+            consultAlert.style.display = 'none';
+
+            const selectedSymptoms = Array.from(document.querySelectorAll('input[name="symptoms"]:checked')).map(cb => cb.value);
+            const manualSymptomsInput = document.getElementById('manual-symptoms').value.trim();
+            const manualSymptoms = manualSymptomsInput ? manualSymptomsInput.split(',').map(s => s.trim().toLowerCase()).filter(s => s) : [];
+            const allSymptoms = [...new Set([...selectedSymptoms, ...manualSymptoms])];
+            
+            if (allSymptoms.length === 0) {
+                alert('Please select or enter at least one symptom.');
+                return;
+            }
+
+            let hasUnmappedSymptom = false;
+            let prescriptionHTML = `<div id="patient-details">
+                <strong>${translations[currentLang]['prescription-for']}:</strong> ${userPersonalInfo.name}<br>
+                <strong>${translations[currentLang]['age-label']}:</strong> ${userPersonalInfo.age} | <strong>${translations[currentLang]['gender-label']}:</strong> ${userPersonalInfo.gender}
+            </div><div id="medicine-list" class="mt-3">`;
+
+            allSymptoms.forEach(symptom => {
+                const medicineInfo = medicineMap[symptom];
+                const symptomLabel = translations[currentLang][`${symptom}-label`] || symptom;
+
+                if (medicineInfo) {
+                    const dosage = userPersonalInfo.age >= 18 ? medicineInfo.adult_dose : medicineInfo.child_dose;
+                    prescriptionHTML += `<div class="mb-3">
+                        <h6><i class="bi bi-arrow-right-circle-fill text-primary"></i> ${symptomLabel}</h6>
+                        <ul class="list-unstyled ps-4">
+                            <li><strong>Medicine:</strong> ${medicineInfo.name}</li>
+                            <li><strong>Dosage:</strong> ${dosage}</li>
+                            <li><strong>Advice:</strong> ${medicineInfo.advice}</li>
+                        </ul>
+                    </div>`;
+                } else {
+                    prescriptionHTML += `<div class="mb-3">
+                        <h6><i class="bi bi-question-circle-fill text-danger"></i> ${symptom}</h6>
+                        <p class="ps-4">${translations[currentLang]['unmapped-symptom-advice']}</p>
+                    </div>`;
+                    hasUnmappedSymptom = true;
+                }
+            });
+
+            prescriptionHTML += `</div><hr>
+            <div id="general-advice">
+                <h6><i class="bi bi-heart-pulse"></i> ${translations[currentLang]['general-advice-title']}</h6>
+                <p>${translations[currentLang]['advice-text']}</p>
+            </div>`;
+
+            prescriptionOutputEl.innerHTML = prescriptionHTML;
+            
+            if (hasUnmappedSymptom) {
+                document.querySelector('#consult-professional-alert span').textContent = translations[currentLang]['consult-professional-msg'];
+                consultAlert.style.display = 'block';
+            }
+            
+            showPage('prescription-page');
+        }
+
+        // --- Event Listeners Setup ---
+
+        document.querySelectorAll('.language-switcher button').forEach(button => {
+            button.addEventListener('click', () => updateLanguage(button.getAttribute('data-lang')));
+        });
+
+        // Navigation
+        document.getElementById('start-btn').addEventListener('click', () => showPage('personal-info-page'));
+        document.getElementById('back-to-landing-btn').addEventListener('click', () => showPage('landing-page'));
+        document.getElementById('back-to-personal-btn').addEventListener('click', () => showPage('personal-info-page'));
+        document.getElementById('back-to-symptoms-btn').addEventListener('click', () => showPage('symptom-page'));
+        document.getElementById('next-to-pharmacy-btn').addEventListener('click', () => showPage('pharmacy-page'));
+        document.getElementById('back-to-prescription-btn').addEventListener('click', () => showPage('prescription-page'));
+        document.getElementById('about-us-link').addEventListener('click', (e) => { e.preventDefault(); showPage('about-page'); });
+        document.getElementById('back-from-about-btn').addEventListener('click', () => showPage(lastActivePage));
+        document.getElementById('restart-btn').addEventListener('click', () => {
+             document.getElementById('personal-info-form').reset();
+             document.getElementById('symptom-form').reset();
+             userPersonalInfo = {};
+             showPage('landing-page');
+        });
+
+        // Form Submissions
+        document.getElementById('personal-info-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userPersonalInfo = {
+                name: document.getElementById('user-name').value,
+                age: parseInt(document.getElementById('user-age').value),
+                gender: document.getElementById('user-gender').value,
+            };
+            showPage('symptom-page');
+        });
+
+        document.getElementById('symptom-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            generatePrescription();
+        });
+
+        // --- Initial Load ---
+        updateLanguage(currentLang);
+    });
+    </script>
+</body>
+</html>
